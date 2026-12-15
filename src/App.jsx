@@ -123,6 +123,8 @@ function runUnitTests() {
   return results;
 }
 
+const DEFAULT_CALL_SHEET = { productionTitle: 'MONSOON EXPRESS', shootDay: 'Day 04 of 18', date: '2026-12-18', location: 'Platform 3, Old Ernakulam Junction & Adjacent Chai Stall', generalCallTime: '06:30', weatherNote: 'Light morning drizzle expected till 08:00. Rain covers on standby.', scenes: [{ id: 'sc-1', sceneNumber: '14A', description: 'EXT. PLATFORM 3 - DAWN — Aarav waits by the tea stall with a battered suitcase.', time: '07:15' }, { id: 'sc-2', sceneNumber: '15', description: 'EXT. OVERBRIDGE STAIRS - MORNING — Meera spots Aarav through the commuter rush.', time: '09:00' }, { id: 'sc-3', sceneNumber: '18B', description: 'INT. STATION MASTER OFFICE - DAY — Urgent confrontation over the missing parcel log.', time: '11:30' }], cast: [{ id: 'cast-1', name: 'Rohan Menon', character: 'Aarav', callTime: '06:30' }, { id: 'cast-2', name: 'Diya Nair', character: 'Meera', callTime: '08:00' }, { id: 'cast-3', name: 'Suresh Pillai', character: 'Station Master Varghese', callTime: '10:30' }] };
+
 export default function App() {
   const [sheet, setSheet] = useState(() => {
     try {
