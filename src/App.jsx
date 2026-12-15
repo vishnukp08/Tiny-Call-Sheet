@@ -95,8 +95,8 @@ function runUnitTests() {
   assert(
     'Parses 24h and 12h times accurately',
     timeToMinutes('06:30') === 390 &&
-      timeToMinutes('2:15 PM') === 855 &&
-      timeToMinutes('12:00 am') === 0,
+    timeToMinutes('2:15 PM') === 855 &&
+    timeToMinutes('12:00 am') === 0,
     `06:30=${timeToMinutes('06:30')}, 2:15 PM=${timeToMinutes('2:15 PM')}`
   );
 
@@ -123,8 +123,54 @@ function runUnitTests() {
   return results;
 }
 
-const DEFAULT_CALL_SHEET = { productionTitle: 'MONSOON EXPRESS', shootDay: 'Day 04 of 18', date: '2026-12-18', location: 'Platform 3, Old Ernakulam Junction & Adjacent Chai Stall', generalCallTime: '06:30', weatherNote: 'Light morning drizzle expected till 08:00. Rain covers on standby.', scenes: [{ id: 'sc-1', sceneNumber: '14A', description: 'EXT. PLATFORM 3 - DAWN — Aarav waits by the tea stall with a battered suitcase.', time: '07:15' }, { id: 'sc-2', sceneNumber: '15', description: 'EXT. OVERBRIDGE STAIRS - MORNING — Meera spots Aarav through the commuter rush.', time: '09:00' }, { id: 'sc-3', sceneNumber: '18B', description: 'INT. STATION MASTER OFFICE - DAY — Urgent confrontation over the missing parcel log.', time: '11:30' }], cast: [{ id: 'cast-1', name: 'Rohan Menon', character: 'Aarav', callTime: '06:30' }, { id: 'cast-2', name: 'Diya Nair', character: 'Meera', callTime: '08:00' }, { id: 'cast-3', name: 'Suresh Pillai', character: 'Station Master Varghese', callTime: '10:30' }] };
-
+const DEFAULT_CALL_SHEET = {
+  productionTitle: 'MONSOON EXPRESS',
+  shootDay: 'Day 04 of 18',
+  date: '2026-12-18',
+  location: 'Platform 3, Old Ernakulam Junction & Adjacent Chai Stall',
+  generalCallTime: '06:30',
+  weatherNote: 'Light morning drizzle expected till 08:00. Rain covers on standby.',
+  scenes: [
+    {
+      id: 'sc-1',
+      sceneNumber: '14A',
+      description: 'EXT. PLATFORM 3 - DAWN — Aarav waits by the tea stall with a battered suitcase.',
+      time: '07:15'
+    },
+    {
+      id: 'sc-2',
+      sceneNumber: '15',
+      description: 'EXT. OVERBRIDGE STAIRS - MORNING — Meera spots Aarav through the commuter rush.',
+      time: '09:00'
+    },
+    {
+      id: 'sc-3',
+      sceneNumber: '18B',
+      description: 'INT. STATION MASTER OFFICE - DAY — Urgent confrontation over the missing parcel log.',
+      time: '11:30'
+    }
+  ],
+  cast: [
+    {
+      id: 'cast-1',
+      name: 'Rohan Menon',
+      character: 'Aarav',
+      callTime: '06:30'
+    },
+    {
+      id: 'cast-2',
+      name: 'Diya Nair',
+      character: 'Meera',
+      callTime: '08:00'
+    },
+    {
+      id: 'cast-3',
+      name: 'Suresh Pillai',
+      character: 'Station Master Varghese',
+      callTime: '10:30'
+    }
+  ]
+};
 export default function App() {
   const [sheet, setSheet] = useState(() => {
     try {
@@ -297,7 +343,7 @@ export default function App() {
                 Tiny Call Sheet
               </h1>
               <p className="text-[11px] text-stone-400 font-mono mt-0.5">
-                Auto-saved locally 
+                Auto-saved locally
               </p>
             </div>
           </div>
@@ -306,17 +352,15 @@ export default function App() {
           <div className="flex lg:hidden bg-stone-900 p-0.5 rounded-lg border border-stone-800 text-xs font-semibold">
             <button
               onClick={() => setMobileTab('edit')}
-              className={`px-2.5 py-1.5 rounded-md flex items-center gap-1 transition ${
-                mobileTab === 'edit' ? 'bg-amber-400 text-stone-950' : 'text-stone-300'
-              }`}
+              className={`px-2.5 py-1.5 rounded-md flex items-center gap-1 transition ${mobileTab === 'edit' ? 'bg-amber-400 text-stone-950' : 'text-stone-300'
+                }`}
             >
               <Edit3 className="w-3.5 h-3.5" /> Edit
             </button>
             <button
               onClick={() => setMobileTab('preview')}
-              className={`px-2.5 py-1.5 rounded-md flex items-center gap-1 transition ${
-                mobileTab === 'preview' ? 'bg-amber-400 text-stone-950' : 'text-stone-300'
-              }`}
+              className={`px-2.5 py-1.5 rounded-md flex items-center gap-1 transition ${mobileTab === 'preview' ? 'bg-amber-400 text-stone-950' : 'text-stone-300'
+                }`}
             >
               <Eye className="w-3.5 h-3.5" /> Sheet
             </button>
@@ -402,12 +446,11 @@ export default function App() {
       )}
 
       {/* MAIN WORKSPACE */}
-      <main className="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start print:block print:p-0">
+      <main className="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-start print:block print:p-0">
         {/* LEFT COLUMN: EDITOR PANEL (Hidden on print, toggled on mobile) */}
         <section
-          className={`lg:col-span-5 space-y-5 print:hidden ${
-            mobileTab === 'preview' ? 'hidden lg:block' : 'block'
-          }`}
+          className={`md:col-span-4 space-y-5 print:hidden ${mobileTab === 'preview' ? 'hidden md:block' : 'block'
+            }`}
         >
           {/* 1. Shoot Day Details */}
           <div className="bg-white rounded-xl border border-stone-200 shadow-sm p-4 sm:p-5">
@@ -513,7 +556,7 @@ export default function App() {
                 <Film className="w-3.5 h-3.5 text-amber-600" />
                 2. Scenes ({sheet.scenes.length})
               </h2>
-              
+
             </div>
 
 
@@ -667,9 +710,8 @@ export default function App() {
 
         {/* RIGHT COLUMN: LIVE MOBILE-READY CALL SHEET DOCUMENT */}
         <section
-          className={`lg:col-span-7 print:w-full ${
-            mobileTab === 'edit' ? 'hidden lg:block' : 'block'
-          }`}
+          className={`lg:col-span-7 print:w-full ${mobileTab === 'edit' ? 'hidden lg:block' : 'block'
+            }`}
         >
           <div className="bg-white rounded-xl border-2 border-stone-900 shadow-md overflow-hidden print:border print:rounded-none print:shadow-none">
             {/* Call Sheet Masthead */}
@@ -747,26 +789,24 @@ export default function App() {
                     {combinedTimeline.map((item) => (
                       <div
                         key={item.id}
-                        className={`flex items-start gap-3 p-3 text-xs sm:text-sm ${
-                          item.type === 'CALL'
-                            ? 'bg-amber-50/80'
-                            : item.type === 'CAST'
+                        className={`flex items-start gap-3 p-3 text-xs sm:text-sm ${item.type === 'CALL'
+                          ? 'bg-amber-50/80'
+                          : item.type === 'CAST'
                             ? 'bg-stone-50/70'
                             : 'bg-white'
-                        }`}
+                          }`}
                       >
                         <div className="w-20 sm:w-24 shrink-0 font-mono font-extrabold text-stone-950 pt-0.5">
                           {formatDisplayTime(item.time)}
                         </div>
                         <div className="shrink-0 pt-0.5">
                           <span
-                            className={`inline-block px-1.5 py-0.5 rounded font-mono text-[10px] font-extrabold uppercase ${
-                              item.type === 'CALL'
-                                ? 'bg-amber-400 text-stone-950'
-                                : item.type === 'CAST'
+                            className={`inline-block px-1.5 py-0.5 rounded font-mono text-[10px] font-extrabold uppercase ${item.type === 'CALL'
+                              ? 'bg-amber-400 text-stone-950'
+                              : item.type === 'CAST'
                                 ? 'bg-stone-800 text-white'
                                 : 'bg-stone-200 text-stone-900'
-                            }`}
+                              }`}
                           >
                             {item.badge}
                           </span>
